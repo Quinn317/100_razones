@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Razones por las que te amo 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff0f5;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .paper {
+      background: #fffafc;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      margin: 40px auto;
+      max-width: 600px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2em;
+      color: #d63384;
+      margin-bottom: 0.3em;
+    }
+
+    h3 {
+      text-align: center;
+      color: #555;
+      font-weight: 300;
+      margin-bottom: 25px;
+    }
+
+    .reason-box {
+      min-height: 150px;
+      font-size: 1.2em;
+      text-align: center;
+      color: #5a3b49;
+      line-height: 1.6em;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      background-color: #ffb6c1;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff8fab;
+    }
+
+    .counter {
+      text-align: center;
+      margin-top: 15px;
+      color: #b64d79;
+      font-weight: bold;
+    }
+
+    .final-message {
+      text-align: center;
+      font-family: 'Great Vibes', sans-serif;
+      font-size: 1.5em;
+      color: #d63384;
+      margin-top: 30px;
+    }
+
+    .countdown {
+      text-align: center;
+      color: #444;
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 10px;
+      right: 20px;
+      opacity: 0.3;
+      font-family: 'Great Vibes', cursive;
+      color: #c36;
+      font-size: 1.2em;
+      pointer-events: none;
+    }
+
+    .music-control {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    audio {
+      outline: none;
+      border-radius: 15px;
+      width: 80%;
+    }
+
+    /* Animaciones */
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Corazones flotantes */
+    .heart {
+      position: fixed;
+      color: #ff9eb5;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8em; }
+      .paper { padding: 20px; margin: 20px; }
+      button { padding: 8px 14px; font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper">
+    <h1>100 razones por las que te amo Yamilet 💕</h1>
+    <h3>Ayer cumplimos 8 meses y en unos días por fin te veré… justo el día de tu cumpleaños 🎂💖</h3>
+
+    <div class="music-control">
+      <audio id="song" controls>
+        <source src="soubd/Sleeping With Sirens - James Dean & Audrey Hepburn (Acoustic version).mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="reason-box" id="reason"></div>
+
+    <div class="buttons">
+      <button id="prev">⬅️ Anterior</button>
+      <button id="next">➡️ Siguiente</button>
+    </div>
+
+    <div class="counter" id="counter"></div>
+
+    <div class="final-message" id="finalMessage" style="display:none;">
+      Aunque te di 100 razones, Yamilet, seguiré encontrando más cada día. Porque mientras existas en mi vida, siempre habrá algo nuevo que amar de ti
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="watermark">18 · 02 · 2025 — Nuestra fecha 💞</div>
+
+  <script>
+    const reasons = [
+      "Me encanta cómo sonríes cuando escuchas mi voz",
+"Amo la manera en que dices mi nombre, tan suave y dulce",
+"Tu risa tiene el poder de hacerme olvidar todo lo malo",
+"Eres la razón por la que mis días son más felices",
+"Me encanta cuando me hablas con ternura, incluso en tus enojos",
+"Amo cuando me cuentas tus cosas sin miedo, confiando en mí",
+"Tu voz se siente como casa, incluso a la distancia",
+"Me encantas cuando te emocionas hablando de algo que te gusta",
+"Amo que siempre encuentres algo lindo que decirme",
+"Me derrites con tus mensajes de buenos días",
+"Amo cuando me esperas para ver un drama juntos",
+"Me encanta que tengamos nuestras pequeñas rutinas",
+"Tu forma de reír siempre me calma los nervios",
+"Amo cuando haces bromas solo para verme sonreír",
+"Me encanta cómo haces que incluso lo simple se sienta especial",
+"Tu forma de mirarme en videollamada me deja sin palabras",
+"Amo cómo puedo ser completamente yo contigo",
+"Eres la persona con la que quiero compartir mis días",
+"Amo cuando me mandas fotos, quisiera verte todos los dias",
+"Tu manera de amarme me enseña lo que es el amor de verdad",
+"Me encanta cuando hablamos hasta quedarnos dormidos",
+"Amo la forma en que te preocupas por mí",
+"Me gusta cuando me corriges con cariño o con enojos",
+"Tu ternura me desarma por completo",
+"Amo cuando te ríes de mis tonterías",
+"Me encanta cuando me dices te amo sin razón alguna",
+"Tu sonrisa tiene un efecto que no puedo explicar",
+"Amo cuando jugamos juntos y te pones competitiva",
+"Me encanta tu forma de expresarte, tan única y tuya",
+"Tu voz tiene algo que me tranquiliza el alma",
+"Amo la manera en que haces que todo parezca más fácil",
+"Me encanta cuando me haces sentir importante",
+"Tu forma de verme, aunque sea a través de una pantalla, me enamora",
+"Amo cuando te pones celosa de manera tierna",
+"Me encanta cuando hablas de nuestro futuro con ilusión",
+"Tu amor me da fuerzas para seguir cada día",
+"Amo cómo haces que la distancia no duela nada",
+"Me encanta que confíes en mí",
+"Amo cuando me hablas con esa voz suave que solo usas conmigo",
+"Tu forma de ser me inspira a ser mejor",
+"Amo cuando haces esos pequeños detalles sin que te lo pida",
+"Me encanta cuando me haces reír sin intentarlo",
+"Amo la forma en que me dices que me extrañas",
+"Me gusta cuando jugamos y te enojas por perder",
+"Tu sinceridad es algo que valoro más de lo que imaginas",
+"Amo que seas tú, simplemente tú",
+"Me encanta cuando hablas de las cosas que te apasionan",
+"Amo cómo puedes hacerme feliz con solo una palabra",
+"Tu presencia me llena el corazón",
+"Amo cuando planeamos cosas para el futuro",
+"Me encanta que seas tan tierna y divertida al mismo tiempo",
+"Amo la forma en que haces que el amor se sienta fácil",
+"Me gusta cuando te abres conmigo y me muestras tu mundo",
+"Amo cuando te ríes tan fuerte que me contagias",
+"Me encanta cuando me dices que piensas en mí",
+"Tu compañía vale todo para mi",
+"Amo cuando compartimos música y nos conectamos aún más",
+"Me encanta cuando te emocionas con algo y me lo cuentas",
+"Tu forma de amar es la más hermosa que conozco",
+"Amo cuando me haces sentir que soy suficiente",
+"Me encanta que me entiendas incluso cuando no digo nada",
+"Amo cuando hablamos de vernos y se te ilumina la voz",
+"Tu manera de decir te amo me derrite cada vez",
+"Amo que seas tan atenta y dulce conmigo",
+"Me encanta cuando me haces reír después de un mal día",
+"Tu risa es mi sonido favorito",
+"Amo cuando te pones seria y luego sonríes sin querer",
+"Me encanta cuando me hablas con ternura, sin darte cuenta",
+"Tu forma de amarme es mi lugar seguro",
+"Amo cuando me das ánimo sin que te lo pida",
+"Me encanta cuando me dices que sueñas conmigo a futuro",
+"Tu mirada tiene algo mágico y no me aguanto las ganas de verla en persona",
+"Amo cuando hacemos tonterías juntos y nos reímos de todo",
+"Me encanta cuando me mandas audios para contarme algo que te sucedio",
+"Tu forma de pensar me parece tan especial",
+"Amo cómo te preocupas por los demás",
+"Me encanta que tengas ese corazón tan noble",
+"Tu dulzura no se compara con nada",
+"Amo cuando me hablas con esa voz de sueño",
+"Me encanta cuando me dices que te hago feliz",
+"Tu felicidad es lo que más deseo en el mundo",
+"Amo cuando te emocionas hablando de nosotros",
+"Me encanta cuando imaginas cómo será el día en que nos veamos",
+"Tu amor me da calma",
+"Amo cuando me recuerdas lo mucho que me amas",
+"Me encanta cuando haces planes conmigo",
+"Tu existencia hace mi vida más bonita",
+"Amo cuando simplemente estás, sin decir nada, y todo se siente bien",
+"Me encanta cuando me haces sentir amado",
+"Tu forma de ser me enamora cada día más",
+"Amo cuando te pones tierna sin darte cuenta",
+"Me encanta cuando decimos las mismas cosas al mismo tiempo",
+"Tu amor me cambió la vida",
+"Amo cuando dices cosas que solo tú dirías",
+"Me encanta cómo todo contigo se siente correcto",
+"Tu manera de motivarme hace que sonria sin saberlo",
+"Amo cuando te ríes y cierras los ojos por completo",
+"Me encanta saber que pronto podré abrazarte",
+"Tu amor es el mejor regalo que tengo",
+"Amo que estés en mi vida",
+"Me encanta que seas tú, siempre tú, la persona que elegí",
+"Con todo mi amor, porque formas parte de mi vida, porque mi mundo eres tú. Josue"
+    ];
+
+    let index = 0;
+    const reasonBox = document.getElementById("reason");
+    const counter = document.getElementById("counter");
+    const finalMessage = document.getElementById("finalMessage");
+    const countdown = document.getElementById("countdown");
+
+    function typeEffect(text, i = 0) {
+      reasonBox.innerHTML = text.substring(0, i);
+      if (i < text.length) {
+        setTimeout(() => typeEffect(text, i + 1), 30);
+      }
+    }
+
+    function showReason() {
+      if (index < reasons.length) {
+        finalMessage.style.display = "none";
+        typeEffect(reasons[index]);
+        counter.textContent = `Razón ${index + 1} / 100`;
+      } else {
+        reasonBox.innerHTML = "";
+        counter.textContent = "";
+        finalMessage.style.display = "block";
+      }
+    }
+
+    document.getElementById("next").onclick = () => {
+      if (index < reasons.length) index++;
+      showReason();
+    };
+
+    document.getElementById("prev").onclick = () => {
+      if (index > 0) index--;
+      showReason();
+    };
+
+    // Contador regresivo
+    function updateCountdown() {
+      const targetDate = new Date("2025-10-30T00:00:00").getTime();
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        countdown.innerHTML = `Faltan ${days} días para verte, mi amor.`;
+      } else {
+        countdown.innerHTML = "¡Hoy es el gran día! 💖";
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Inicializar
+    showReason();
+
+    // Corazones flotantes
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 700);
+  </script>
+</body>
+</html>
